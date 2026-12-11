@@ -1,7 +1,8 @@
 @extends('layouts.admin')
 @section('content')
 <div class="py-3">
-    <form action="" method="post">
+    <form action="{{ url('products/store') }}" method="post">
+        @csrf
         <div class="mb-3">
             <label for="nameFormControlInput" class="form-label">اسم المنتج</label>
             <input type="text" class="form-control" id="name" name="name" placeholder="اسم المنتج">
@@ -20,11 +21,11 @@
         </div>
         <div class="mb-3">
             <label for="category" class="form-label">اختر الصنف</label>
-            <select name="category" id="category" class="form-select">
+            <select class="form-control" name="category" id="category">
                 <option value="#"></option>
-                <option value="1">ملابس</option>
-                <option value="2">أحذية</option>
-                <option value="3">اكسسوارات</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                @endforeach
             </select>
         </div>
         <div class="mb-3">

@@ -54,7 +54,13 @@
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="{{ url('admin/products') }}">
+            <a class="nav-link" href="{{ url('categories') }}">
+              <span data-feather="file" class="align-text-bottom"></span>
+              الأصناف
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ url('products') }}">
               <span data-feather="shopping-cart" class="align-text-bottom"></span>
               المنتجات
             </a>
