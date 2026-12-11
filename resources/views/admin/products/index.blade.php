@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 @section('content')
 <div class="py-5">
+    <a href="{{ url('products/create') }}" class="btn btn-secondary mb-3">أضف منتج جديد</a>
     <table class="table">
         <thead>
             <tr>
@@ -17,7 +18,7 @@
             <tr>
                 <th scope="row">{{ $loop->iteration }}</th>
                 <td>{{ $product->name }}</td>
-                <td>{{ $product->category_id }}</td>
+                <td>{{ $categories[$product->category_id]->name ?? '' }}</td>
                 <td>{{ $product->price }}</td>
                 <td>{{ $product->quantity }}</td>
                 <td>

@@ -1,13 +1,11 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\FrontController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
+// Dashboard Routes
 Route::get('admin', function () {
     return view('layouts.admin');
 });
@@ -25,3 +23,6 @@ Route::post('categories/store', [CategoryController::class, 'store']);
 Route::get('categories/edit/{id}', [CategoryController::class, 'edit']);
 Route::get('categories/delete/{id}', [CategoryController::class, 'destroy']);
 Route::patch('categories/update/{id}', [CategoryController::class, 'update']);
+
+// Front Page Routes
+Route::get('/', [FrontController::class, 'index']);

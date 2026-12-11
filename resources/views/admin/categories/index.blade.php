@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 @section('content')
 <div class="py-5">
+    <a href="{{ url('categories/create') }}" class="btn btn-secondary mb-3">أضف صنف جديد</a>
     <table class="table">
         <thead>
             <tr>
