@@ -33,6 +33,10 @@
                 @endforeach
             </select>
         </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="is_available" name="is_available" value="1" @checked($product->is_available)>
+            <label class="form-check-label" for="is_available">المنتج متوفر</label>
+        </div>
         <div class="mb-3">
             <input type="submit" value="احفظ" class="btn btn-info">
         </div>

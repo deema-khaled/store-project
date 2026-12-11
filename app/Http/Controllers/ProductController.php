@@ -13,10 +13,9 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::all();
-        $categories = Category::all()->keyBy('id');
+        $products = Product::with('category')->paginate(5);
 
-        return view('admin.products.index', compact('products', 'categories'));
+        return view('admin.products.index', compact('products'));
     }
 
     /**
@@ -38,8 +37,9 @@ class ProductController extends Controller
         $product->name = $request->name;
         $product->quantity = $request->quantity;
         $product->price = $request->price;
-        $product->category_id = $request->category;
+        $product->category_id = $request->category == '#' ? null : $request->category;
         $product->description = $request->description;
+        $product->is_available = $request->has('is_available');
 
         $product->save();
 
@@ -67,8 +67,9 @@ class ProductController extends Controller
         $product->name = $request->name;
         $product->quantity = $request->quantity;
         $product->price = $request->price;
-        $product->category_id = $request->category;
+        $product->category_id = $request->category == '#' ? null : $request->category;
         $product->description = $request->description;
+        $product->is_available = $request->has('is_available');
 
         $product->save();
 
@@ -80,7 +81,7 @@ class ProductController extends Controller
      */
     public function destroy($id)
     {
-        Product::find($id)->delete();
+        Product::findOrFail($id)->delete();
 
         return redirect()->back();
     }

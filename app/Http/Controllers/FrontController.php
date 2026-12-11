@@ -9,7 +9,7 @@ class FrontController extends Controller
 {
     public function index()
     {
-        $products = Product::take(6)->get();
+        $products = Product::with('category')->where('is_available', true)->paginate(6);
 
         return view('home.index', compact('products'));
     }
