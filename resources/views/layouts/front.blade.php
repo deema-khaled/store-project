@@ -48,6 +48,14 @@
             <a class="nav-link disabled">رابط غير مفعل</a>
           </li>
         </ul>
+        <ul class="navbar-nav ms-3">
+          @auth
+            <li class="nav-item"><a class="nav-link" href="{{ url('admin') }}">لوحة التحكم</a></li>
+          @else
+            <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">تسجيل الدخول</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">إنشاء حساب</a></li>
+          @endauth
+        </ul>
         <form class="d-flex" role="search">
           <input class="form-control me-2" type="search" placeholder="بحث" aria-label="بحث">
           <button class="btn btn-outline-success" type="submit">بحث</button>

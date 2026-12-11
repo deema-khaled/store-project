@@ -2,27 +2,35 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\FrontController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-// Dashboard Routes
-Route::get('admin', function () {
-    return view('layouts.admin');
+// Dashboard Routes (لازم تسجيل دخول)
+Route::middleware('auth')->group(function () {
+    Route::get('admin', function () {
+        return view('layouts.admin');
+    });
+
+    Route::get('products', [ProductController::class, 'index']);
+    Route::get('products/create', [ProductController::class, 'create']);
+    Route::post('products/store', [ProductController::class, 'store']);
+    Route::get('products/edit/{id}', [ProductController::class, 'edit']);
+    Route::get('products/delete/{id}', [ProductController::class, 'destroy']);
+    Route::patch('products/update/{id}', [ProductController::class, 'update']);
+
+    Route::get('categories', [CategoryController::class, 'index']);
+    Route::get('categories/create', [CategoryController::class, 'create']);
+    Route::post('categories/store', [CategoryController::class, 'store']);
+    Route::get('categories/edit/{id}', [CategoryController::class, 'edit']);
+    Route::get('categories/delete/{id}', [CategoryController::class, 'destroy']);
+    Route::patch('categories/update/{id}', [CategoryController::class, 'update']);
 });
-
-Route::get('products', [ProductController::class, 'index']);
-Route::get('products/create', [ProductController::class, 'create']);
-Route::post('products/store', [ProductController::class, 'store']);
-Route::get('products/edit/{id}', [ProductController::class, 'edit']);
-Route::get('products/delete/{id}', [ProductController::class, 'destroy']);
-Route::patch('products/update/{id}', [ProductController::class, 'update']);
-
-Route::get('categories', [CategoryController::class, 'index']);
-Route::get('categories/create', [CategoryController::class, 'create']);
-Route::post('categories/store', [CategoryController::class, 'store']);
-Route::get('categories/edit/{id}', [CategoryController::class, 'edit']);
-Route::get('categories/delete/{id}', [CategoryController::class, 'destroy']);
-Route::patch('categories/update/{id}', [CategoryController::class, 'update']);
 
 // Front Page Routes
 Route::get('/', [FrontController::class, 'index']);
+
+Auth::routes();
+
+Route::get('/home', [HomeController::class, 'index'])->name('home');

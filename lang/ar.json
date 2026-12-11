@@ -1,0 +1,20 @@
+{
+    "Login": "تسجيل الدخول",
+    "Register": "إنشاء حساب",
+    "Logout": "تسجيل الخروج",
+    "Name": "الاسم",
+    "Email Address": "البريد الإلكتروني",
+    "Password": "كلمة المرور",
+    "Confirm Password": "تأكيد كلمة المرور",
+    "Remember Me": "تذكرني",
+    "Forgot Your Password?": "نسيت كلمة المرور؟",
+    "Reset Password": "إعادة تعيين كلمة المرور",
+    "Send Password Reset Link": "إرسال رابط إعادة التعيين",
+    "Dashboard": "لوحة التحكم",
+    "You are logged in!": "تم تسجيل الدخول!",
+    "Toggle navigation": "القائمة",
+    "Please confirm your password before continuing.": "يرجى تأكيد كلمة المرور للمتابعة.",
+    "Verify Your Email Address": "تأكيد البريد الإلكتروني",
+    "These credentials do not match our records.": "البيانات المدخلة غير صحيحة.",
+    "Too many login attempts. Please try again in :seconds seconds.": "محاولات كثيرة، حاول مرة أخرى بعد :seconds ثانية."
+}
