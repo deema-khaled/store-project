@@ -23,9 +23,13 @@
         <div class="mb-3">
             <label for="category" class="form-label">اختر الصنف</label>
             <select class="form-control" name="category" id="category">
-                <option value="#"></option>
+                @if ($category_name)
+                    <option value="{{ $category_name->id }}">{{ $category_name->name }}</option>
+                @else
+                    <option value="#"></option>
+                @endif
                 @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" @selected($category->id == $product->category_id)>{{ $category->name }}</option>
+                    <option value="{{ $category->id }}">{{ $category->name }}</option>
                 @endforeach
             </select>
         </div>

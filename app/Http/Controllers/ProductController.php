@@ -52,7 +52,8 @@ class ProductController extends Controller
     {
         $product = Product::find($id);
         $categories = Category::all();
-        return view('admin.products.edit', compact('product', 'categories'));
+        $category_name = Category::find($product->category_id);
+        return view('admin.products.edit', compact('product', 'categories', 'category_name'));
     }
 
     /**
